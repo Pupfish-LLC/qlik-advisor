@@ -1,0 +1,8 @@
+# The build record build.js writes. It stays on the machine that built the release.
+.release-build.json
+
+# System files Anthropic's directory refuses in a plugin folder.
+.DS_Store
+Thumbs.db
+desktop.ini
+__MACOSX/

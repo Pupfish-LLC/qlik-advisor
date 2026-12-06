@@ -1,0 +1,27 @@
+Qlik Advisor by Pupfish
+Copyright 2026 Pupfish Analytics
+
+Made by Pupfish Analytics (https://pupfish.io).
+Source: https://github.com/Pupfish-LLC/qlik-advisor
+
+Released under the Apache License, Version 2.0. The LICENSE file has the full terms.
+
+How to credit this work
+
+Where the license lets you copy, share or adapt any part of this work,
+a single skill file included, please:
+
+1. Keep this NOTICE file with the copy.
+2. Keep the "author" and "license" lines in the front matter of each
+   SKILL.md file you copy, so the credit travels with the file.
+3. Say where it came from, for example:
+
+   Based on Qlik Advisor by Pupfish by Pupfish Analytics,
+   https://github.com/Pupfish-LLC/qlik-advisor
+
+4. Say so if you changed it.
+
+Qlik, Qlik Sense, Qlik Cloud and Qlik Answers are trademarks of
+QlikTech International AB. This work is an independent product made by
+Pupfish Analytics. It is not affiliated with, sponsored by or endorsed by
+QlikTech International AB, and it is not made or endorsed by Anthropic.

@@ -1,0 +1,16 @@
+{
+  "name": "qlik-advisor",
+  "displayName": "Qlik Advisor by Pupfish",
+  "version": "1.0.0",
+  "description": "Make Claude better at Qlik. Five skills that give Claude the Qlik knowledge it's missing for load scripts, expressions and set analysis, sheets and charts, Qlik Cloud administration and Qlik Answers. Not affiliated with or endorsed by QlikTech International AB.",
+  "author": {
+    "name": "Pupfish Analytics",
+    "url": "https://pupfish.io"
+  },
+  "homepage": "https://github.com/Pupfish-LLC/qlik-advisor",
+  "repository": "https://github.com/Pupfish-LLC/qlik-advisor",
+  "license": "Apache-2.0",
+  "keywords": ["qlik", "qlik-sense", "qlik-cloud", "load-script", "set-analysis", "data-model", "qvd", "analytics"],
+  "documentationUrl": "https://github.com/Pupfish-LLC/qlik-advisor#readme",
+  "supportUrl": "https://github.com/Pupfish-LLC/qlik-advisor/issues"
+}
