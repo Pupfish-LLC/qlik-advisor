@@ -173,6 +173,8 @@ The source material is available for inspection under an open-source license. Ql
 
 ## Help and feedback
 
+Qlik Advisor is freely available under the Apache 2.0 license. If you find it useful, consider starring the repository, sharing it with the Qlik community or contributing your findings to help improve it.
+
 Have a question, found an incorrect answer or want to suggest an improvement? [Open a GitHub issue](https://github.com/Pupfish-LLC/qlik-advisor/issues).
 
 Reports of unexpected Qlik behavior are especially helpful. Include the expected result, the actual result, the relevant Qlik product and version, and a small reproducible example using fictional data where possible.
