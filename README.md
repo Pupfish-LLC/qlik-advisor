@@ -1,6 +1,6 @@
 # Qlik Advisor by Pupfish
 
-**Expert Qlik engineering knowledge. Tested behavior. Better solutions.**
+**Your expert technical advisor for Qlik Sense and Qlik Cloud.**
 
 Qlik Advisor is a free, open-source AI plugin for Claude and ChatGPT that brings specialized Qlik expertise directly into your AI assistant. It helps developers, architects, administrators and business analysts design, build, troubleshoot, optimize and maintain Qlik Sense and Qlik Cloud solutions, from a single chart expression to an enterprise analytics platform.
 
