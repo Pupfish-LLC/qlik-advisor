@@ -1,7 +1,7 @@
 {
   "name": "qlik-advisor",
   "displayName": "Qlik Advisor by Pupfish",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Make Claude better at Qlik. Five skills that give Claude the Qlik knowledge it's missing for load scripts, expressions and set analysis, sheets and charts, Qlik Cloud administration and Qlik Answers. Not affiliated with or endorsed by QlikTech International AB.",
   "author": {
     "name": "Pupfish Analytics",

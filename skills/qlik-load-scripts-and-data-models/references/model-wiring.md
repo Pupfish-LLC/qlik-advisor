@@ -56,7 +56,7 @@ Claim a loop only when the reload's result or a count by hand shows one, and a s
 
 When a load's field names are exactly those of a table already loaded, the same names and the same number of fields, its rows are added to that table, and Qlik's page on concatenating tables shows that the order of the fields does not matter. The label above the load is never used, and Qlik's page on NoConcatenate says this happens even when the second table is named differently. The tests showed it in these shapes:
 
-- A RESIDENT GROUP BY whose result had its source's two field names made no table of its own, and its source grew from 3 rows to 5. A later RESIDENT load of its label failed with a `Table ... not found` error naming that label, and DROP TABLE of the source removed the source's rows and the added ones together.
+- A RESIDENT GROUP BY whose result had its source's two field names made no table of its own, and its source grew from 3 rows to 5. DROP TABLE of the source removed the source's rows and the added ones together. In that run, which was under ErrorMode 0 so the reload went on, a later RESIDENT load of the label gave a `Table ... not found` error naming that label. Under the default ErrorMode, a later test's RESIDENT load of such a label failed the reload with that error.
 - A LOAD DISTINCT copy of a table, under a new label, made no table either. Its rows went into the source, and the DISTINCT then removed duplicates from the whole of it (below).
 - A RESIDENT load whose WHERE matched no rows, with the same fields as its source, made no table.
 - A load of a second QVD file with the same fields as the first, written under a label of its own, added its rows to the first file's table, and no table took that label.

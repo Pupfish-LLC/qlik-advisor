@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Works with no tools beyond the conversation. Uses the Qlik MCP server, qlik-cli, file access and web search when they are available, and says what it could not check without them.
 metadata:
   author: "Pupfish Analytics"
-  version: "1.0.0"
+  version: "1.0.1"
   source: "https://github.com/Pupfish-LLC/qlik-advisor"
   last-verified: "2026-12-03"
 ---

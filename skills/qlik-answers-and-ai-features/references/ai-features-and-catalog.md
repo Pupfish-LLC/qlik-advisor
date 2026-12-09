@@ -6,7 +6,7 @@ Examples use a made-up tea house chain. Names, places and values in them are mad
 
 All addresses start with `https://help.qlik.com/en-US/cloud-services/Subsystems/Hub/Content/Sense_Hub/`, written below as `.../`.
 
-Before answering that one of these features cannot do something, read its page and What's new in Qlik Cloud, fetching What's new at its address ending in `.md` (section 3's last row). A native feature is the first thing to check, not a rule: when a heavier feature or an outside tool fits the need better, say so and why.
+Before answering that one of these features cannot do something, read its page and What's new in Qlik Cloud, fetching What's new at its address ending in `.md` first, and its feed if that fails (section 3's last row). Check first whether a feature built into Qlik Cloud meets the need. That is where to start, not a rule to use it: when a feature that takes more to set up than the built-in one, or a tool outside Qlik, fits the need better, tell the user so and say why.
 
 ## 1. Discovery Agent
 
@@ -72,4 +72,4 @@ Each names an area and the page that settles it. Read the page for the finding. 
 - **Business glossaries through Qlik Answers.** Managing business glossaries with Qlik Answers. `.../QlikAnswers/glossary-agent.htm`.
 - **Before a change others depend on: lineage looks upstream, impact analysis downstream.** As of 2026-10-30 the page says "Impact analysis shows a downstream view of a data element's dependencies", while lineage traces a field or dataset back to its source. Working with lineage and impact analysis in Analytics. `.../Catalog/work-with-lineage-impact-analysis.htm`.
 - **Which editions and subscriptions include each feature.** The feature's own page, several of which open with a subscription note, and the feature's administration page where one exists (Administering Discovery Agent, Deploying and administering Qlik Answers).
-- **Recent changes to any of these.** What's new in Qlik Cloud. `.../Introduction/saas-change-log.htm`. A fetch of that address shows none of its entries. The same address ending in `.md` holds every entry with its date, about one megabyte of text with the newest entries near the top, so fetch that copy and search it for the feature's name. The page shows no stamp. This row was last checked on 2026-12-03.
+- **Recent changes to any of these.** What's new in Qlik Cloud. `.../Introduction/saas-change-log.htm`. A fetch of that address shows none of its entries. The same address ending in `.md` holds every entry with its date, about one megabyte of text with the newest entries near the top, so fetch that copy first and search it for the feature's name. Its feed, the `.htm` address with `.rss` added, also works, with every entry and its date in about 2.7 megabytes. The page shows no "Last updated" date. This row was last checked on 2026-12-09.

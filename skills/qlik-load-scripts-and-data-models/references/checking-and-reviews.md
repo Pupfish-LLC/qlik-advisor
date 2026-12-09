@@ -100,7 +100,7 @@ A one-off analysis on data that stays small does not need this section.
 
 ## Limits
 
-The tests behind this file ran in Qlik Cloud through the reloads service or the Qlik connector, each on a few rows of made-up data, inline, generated or in small files, apart from the Age() test, which ran on 43,830 generated pairs of dates: the day before, the day of and the day after each of 14,610 anniversaries. How a sheet's chart shows a row with no hive name depends on the chart's settings, which were not tried.
+The tests behind this file ran in Qlik Cloud through the reloads service or the Qlik MCP server, each on a few rows of made-up data, inline, generated or in small files, apart from the Age() test, which ran on 43,830 generated pairs of dates: the day before, the day of and the day after each of 14,610 anniversaries. How a sheet's chart shows a row with no hive name depends on the chart's settings, which were not tried.
 
 ## Sources
 
