@@ -57,7 +57,7 @@ What a statement does can depend on a small detail of how the script is written 
 
 1. Record the failing statement as written, the text it became after dollar-sign expansion, and what fixed it. A TRACE line in the log shows its text after expansion, and `references/script-statements.md` section 2 says where a SET line in the log differs from the text the variable stored.
 2. Give the cause as unknown until a test shows it, and keep one failure from turning into a general rule, since a wrong cause saved as a rule misleads everyone who reads it later.
-3. Test the cause in a small made-up table in a scratch app (`references/script-statements.md` section 12) before you ask for another slow reload of the real app, unless a reload of the real app is fast enough to be its own test.
+3. Test the cause in a small made-up table in a scratch app that the user agrees to (`references/script-statements.md` section 12), not in the real app. Reload the real app only when reloading it is the task, however fast its reload is.
 4. Carry the fix to another app only once a check in that app shows the same fault.
 5. Record a way of working as a standard, in the notes or documents that others work from, only when the owner has decided that it is one, not because a question was answered once.
 

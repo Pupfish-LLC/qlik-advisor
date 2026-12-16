@@ -34,6 +34,8 @@ A QVD file holds a text for each formatted value, so a formatted date takes more
 
 ## 2. What the first load does to a field
 
+A later QVD load can still change a field that has no format of its own. When the file's field had a format and the load had no WHERE and no added field, the field took the file's format, and every earlier value in it that had a number lost its own text, in another table under the same field name too, while words kept theirs. Inline codes 007 and 012 then showed as 7 and 12, a Dual()'s name was gone, and dates read from YYYY-MM-DD text showed in the file's DD/MM/YYYY. A WHERE, even a one-field Exists(), an added field, or a RESIDENT load did not do it, and why it happens is not known.
+
 A field has at most one number format. A QVD file's header holds it for each field as a type and a format string: DATE, TIMESTAMP, MONEY, INTERVAL, REAL or INTEGER with a format string for a field that has a format, ASCII for a field of Text() values, and UNKNOWN for a field with no format of its own. To read it, store the table and load the file back with `(XmlSimple, Table is [QvdTableHeader/Fields/QvdFieldHeader])`, which gives each field's `NumberFormat/Type` and `NumberFormat/Fmt`. That the engine holds the same format in memory is inferred, but in every test the header matched what the app showed, the takeovers below included, and Qlik's number interpretation page speaks of "the original number format of the field".
 
 The first load into a field decides what every later value may keep, whether the later loads add rows to its table or load the same field name in another table, with the exceptions below. What each kind of first load gives the field:
@@ -200,13 +202,33 @@ NullAsValue converted a NULL set by an expression and a field missing from a con
 
 Text files cannot hold NULL, by Qlik's NULL page, so under the default settings a blank CSV cell is an empty text: IsNull() is false, Len() is 0, and Count() counts it. Fill a blank cell in the LOAD that reads the file with `Coalesce(EmptyIsNull(Field), 'None given')`: EmptyIsNull() turns the empty text into NULL, which Coalesce() then replaces, while `Coalesce(Field, 'None given')` alone returns the empty text, since it is not NULL.
 
+**Comparisons with NULL.** In a LOAD, a WHERE, LET or a chart measure outside an aggregation, a comparison with NULL gives these results, where true is -1 and false is 0. An operator gives the same result with NULL on either side of it, and Match() does not:
+
+| Comparison | Result |
+|---|---|
+| A value `=` NULL | 0, false |
+| A value `<>` NULL | -1, true |
+| A value `<`, `>`, `<=` or `>=` NULL | NULL |
+| `Not(` a value `=` NULL `)` | -1, true |
+| NULL against NULL, with any of these operators or with Not() | NULL |
+| `Match(` a value `,` NULL `)` | 0 |
+| `Match(` NULL `,` a value `)`, and MixMatch() or WildMatch() with NULL on either side | NULL |
+
+Qlik's NULL value handling page says that `<`, `<=`, `>=` and `>` against NULL return false, and the engine returned NULL. A WHERE keeps a row only when its condition is neither 0 nor NULL, so the two act alike there and in If(), and IsNull() tells them apart. So `WHERE Treatment <> 'Oxalic'` keeps the rows that have no treatment, while `WHERE Treatment < 'M'` drops them. Inside `Sum(If())` in a chart, a not-equal with NULL on one side counts the row as true, and a condition that is NULL goes to the else branch.
+
+An empty text is a value, not NULL: `IsNull('')` is 0 and `Len('')` is 0, any other text compares greater than it, and compared with NULL it acts as any other value does. `WHERE Len(Treatment) = 0` keeps both the rows with NULL and the rows with an empty text, and `WHERE IsNull(Treatment)` keeps only the rows with NULL.
+
+`=` and `<>` between two texts are case sensitive, in a LOAD, a WHERE, LET and a chart, so `'Oxalic' = 'OXALIC'` is false. `<` and `>` compare two texts at the first letter where they differ, and there a capital letter counts as less than the same letter written small, for the plain letters tested. Match() is case sensitive, while MixMatch() and WildMatch() ignore case. A trailing space counts too: `'Oxalic' = 'Oxalic '` is false, and Match(), MixMatch() and WildMatch() find no match.
+
 ## 7. Date and time functions
+
+ReloadTime() returns when the last reload finished, in universal time. In a chart after a reload it gave the time that reload finished, with nothing added to the script for it. In the script it gave the time the reload before this one finished. So to record when this reload started, use LET at the top of the script to store Now() in a variable. Now() gives that time to the whole second. What ReloadTime() gives in the script when the reload before this one failed was not tested. `references/values-and-dates.md` section 7 holds the time zone forms.
 
 **Months and periods.** Month() returns a dual, a month name from the MonthNames variable over a number from 1 to 12, so it sorts by calendar and has twelve values. Date(d, 'MMM') looks the same and keeps a value per day: 365 values over a year against 12. To group by a period, change the number, not only the format. MonthName(d) shows the month and year over a number for the first moment of the month, and `Date(MonthStart(d), 'YYYY-MM')` does the same in a format you choose. For a quarter use Quarter(d) or `Ceil(Month(d) / 3)` for the number, `'Q' & Ceil(Month(d) / 3)` for a label, or QuarterName(d) for a dual such as Oct-Dec 2026. Quarter() takes the month a fiscal year starts as a second argument, from 2 to 12 by its Qlik page, so `Quarter(d, 3)` makes March to May quarter 1 and December to February quarter 4. The counts of 12 and 365 values were tested, and so were the numbers of MonthName() and MonthStart(): for a date in mid-January, each gave the number of January 1. The label `'Q' & Ceil(Month(d) / 3)` ran in a test calendar and gave Q1 to Q4. Over every day of one year, Quarter(d) gave a plain number from 1 to 4 and matched `Ceil(Month(d) / 3)` on every day, `Quarter(d, 3)` counted quarters as above, and QuarterName(d) gave four values from Jan-Mar to Oct-Dec, each over the number of its quarter's first day.
 
 **Weeks.** ISO weeks are `Week(d, 0, 0, 4)` and `WeekYear(d, 0, 0, 4)`. The arguments are the first week day (0 is Monday), broken weeks (0 is unbroken) and the reference day (4 means January 4 is always in week 1). Without them both functions use the FirstWeekDay, BrokenWeeks and ReferenceDay variables, which follow the regional settings the app was created with. WeekYear() can differ from Year() at the turn of the year. Week() and WeekYear() were not run in a test, so all of this comes from their Qlik pages.
 
-**Whole years.** Use `Age(EndDate, StartDate)`. `Floor((EndDate - StartDate) / 365.25)` differed for 6,205 of 14,610 tested pairs, with Age() higher in every one.
+**Whole years.** Use `Age(EndDate, StartDate)`. `Floor((EndDate - StartDate) / 365.25)` came out a year short of Age() on 6,205 of the 14,610 anniversaries tested, for starts from 2020 to 2023 and gaps of 1 to 10 years, and agreed with Age() on the day before and the day after each one, so its errors fall on anniversaries, not on the days next to them.
 
 **The last reload.** ReloadTime() is when the last data load finished, in universal time, and it works in a chart with no script change. Read in the script, at its start or end, it is the previous reload's finish, and so is Now(0) at the start. Now(), the same as Now(1), is the time of the call, cut to the whole second, and it moves on as the script runs, so for this reload's start call it at the top and keep it in a variable. A failed reload in between was not tested. One way to show the last reload on a sheet is `=Timestamp(ConvertToLocalTime(ReloadTime(), 'Paris'), 'DD-MM-YYYY hh:mm')`, with the user's own city in place of Paris (expression not evaluated). A common practice is to keep stored times in universal time, convert only what is shown, and label the shown time with its zone.
 

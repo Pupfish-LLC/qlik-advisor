@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: "Works with no tools beyond the conversation. Uses the Qlik MCP server, qlik-cli, file access and web search when they are available, and says what it could not check without them."
 metadata:
   author: "Pupfish Analytics"
-  version: "1.0.1"
+  version: "1.2.0"
   source: "https://github.com/Pupfish-LLC/qlik-advisor"
   last-verified: "2026-12-03"
 ---
@@ -23,7 +23,7 @@ Doubt alone does not trigger a lookup. These moments do: before writing an API c
 - Search with the site named (help.qlik.com, or qlik.dev for APIs, qlik-cli, themes and extensions), open the page itself rather than a search snippet, read the section to its end and give every condition it lists.
 - A help page outranks a forum or blog post. A help page that now opens the help site's start page has been removed, so snippets of it are stale.
 - Once the page shows a change, give the new way.
-- Search What's new in Qlik Cloud for the feature's name. For an API, read the dated qlik.dev changelog entry before the long reference page.
+- Search What's new in Qlik Cloud for the feature's name. On 2026-12-10, a fetch of its address ending in `.htm` showed none of its entries, so fetch the same address ending in `.md` first, and its feed, the `.htm` address with `.rss` added, if that fails. `references/apis-tasks-and-automate.md` section 1 gives the address and what the `.md` copy and the feed held on 2026-12-09. For an API, read the dated qlik.dev changelog entry before the long reference page.
 
 ## When a run says it succeeded but the data is old
 

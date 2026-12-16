@@ -39,7 +39,7 @@ Pages: `Bookmarks/create-bookmark.htm` (Creating bookmarks) and `Variables/using
 - The native chart's steps add measures only, and neither page names a dimension for it (Inferred: no dimension). So it bridges a few fixed steps, one measure each.
 - Variance waterfall, for a bridge across a dimension's values: "You need to use two measures, start value and end value, and one bridge dimension." "You need to use the same number format for both measures to get correct number format for the dimension variance bars." The page says it "is included as a part of the Visualization bundle", and the Legacy page lists it.
 
-**Controls that set a variable or switch a view.** Pages: `Visualizations/Button/create-buttons.htm`, `Visualizations/Slider/slider.htm`, `Visualizations/DashboardBundle/variable-input.htm`, `Dimensions/cyclic-dimension.htm`, `Visualizations/change-data-of-visualization.htm`, and What's new in Qlik Cloud (`Introduction/saas-change-log.htm`, no stamp shown). Last updated: 10/30/2026 except What's new. Last verified 2026-10-30.
+**Controls that set a variable or switch a view.** Pages: `Visualizations/Button/create-buttons.htm`, `Visualizations/Slider/slider.htm`, `Visualizations/DashboardBundle/variable-input.htm`, `Dimensions/cyclic-dimension.htm`, `Visualizations/change-data-of-visualization.htm`, and What's new in Qlik Cloud (`Introduction/saas-change-log.htm`, no stamp shown). Last updated: 10/30/2026 except What's new. Last verified 2026-10-30. To read What's new now, fetch it as the row on recent front-end changes in section 8 says.
 
 | Control | Native or bundle, as of 2026-10-30 |
 |---|---|
@@ -104,7 +104,7 @@ Page: Downloading application content, `Download/downloading-visualization.htm`,
 |---|---|
 | Which actions a sheet can run when users arrive | `Sheets/setting-sheet-actions.htm` |
 | Newer native objects and chart types | `Visualizations/visualizations-visualizing-data.htm`, `Visualizations/when-to-use-visualizations.htm` |
-| Recent front-end changes and when they arrived | `Introduction/saas-change-log.htm` (What's new in Qlik Cloud), https://qlik.dev/changelog/ |
+| Recent front-end changes and when they arrived | `Introduction/saas-change-log.htm` (What's new in Qlik Cloud), https://qlik.dev/changelog/. When this file's checks fetched What's new on 2026-12-10, its `.htm` address showed none of its entries, while its copy `Introduction/saas-change-log.md` and its feed `Introduction/saas-change-log.htm.rss`, under the same help address as the other pages here, each held every entry with its date. So when you read What's new, fetch the `.md` copy first, and the feed if that fails. |
 | The same areas on Qlik Sense on Windows | https://help.qlik.com/en-US/sense/Content/Sense_Helpsites/Home.htm (latest release), or the user's release, such as https://help.qlik.com/en-US/sense/May2026/ |
 
 ## 9. Navigation and the app's own controls
