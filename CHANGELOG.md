@@ -4,6 +4,37 @@ Every release of Qlik Advisor by Pupfish is listed here, newest first, in plain 
 
 Version numbers: the first number changes when the plugin changes how it works in a way you would notice, the second when a skill gains or loses something, and the third for corrections.
 
+## 1.2.1, 2026-12-17
+
+The load scripts and data models skill now gives a test result in places where 1.2.0 said a behavior was predicted or not tested, and in one of them the result is the opposite of the prediction. It also drops passages that only repeated another one or only described how a test was run. The other four skills are as in 1.2.0.
+
+**Corrected**
+
+- **A renamed two-field Exists() on a QVD file.** When the same load writes the first field that Exists() names from the second, as in `LOAD HarvestID AS HarvestKey ... WHERE Exists(HarvestKey, HarvestID)`, the read stayed optimized, in a test on a small file. 1.2.0 predicted a standard read. A two-field Exists() whose first field the load does not write still gave a standard read.
+
+**Now tested**
+
+- **A copy kept apart with NoConcatenate.** A RESIDENT copy of a table of one field links to its source through that field. A copy of a table of two or more fields gets one synthetic key with its source over all of their fields, and a Sum() of a copied field then adds each distinct combination once, so two identical rows of the source count once. Drop one of the two tables, or rename the copy's fields, to keep them apart.
+- **ApplyMap() with no default.** A value the map lacks comes back unchanged: a text as that text, a number read from text such as 007 as that number with its own text, and NULL as NULL.
+- **Mapping keys that share a number.** Read from an inline table or a CSV file, keys such as 012, 12 and 0012 act as one key, with the text and the value of the first of them loaded, so ApplyMap() returns that value for any input with that number, whatever its text.
+- **Keys built with `&` across apps and reloads.** Stored in a QVD file, such a key links to the same key built in another app or a later reload, as long as each part writes the same text. A date from Date() with no format code writes the app's DateFormat, and a computed number with a fraction writes the app's number separators, so keys with such parts stop linking between apps whose settings differ.
+- **A field's first number format.** Every later number shows in it, and later text is read only through it, after a first load with Date() or Num() with a format code, Timestamp(), Money(), Interval(), Time(), MakeDate() or MonthStart(). In a field first loaded with Time(), later dates showed as 12:00:00 AM.
+- **The memory of Num() and Timestamp() values.** As with Date(), they add no bytes in a field that has a format only while the field holds no text-only values. Once it held a few, a Num() value written #,##0.00 took 18 bytes and a Timestamp() value with a fraction of a day took 33, against 9 for a plain number.
+- **Text() after a QVD file.** In a later load of a file the reload stored, and in a later reload that reads it, Text() gives the text each value arrived with, as tested on numbers read from text, such as 007.
+- **A Join with no table named, under a preceding LOAD.** On an inline, generated or RESIDENT lower LOAD it is ignored with no error, as a Join that names its table is. The table loaded just before keeps its rows and fields, and the stack makes a table of its own.
+- **Errors in Window().** Under the default ErrorMode, WRank() in a Window() with no sort, or RowNo() in a sliding window, fails the reload and the app keeps its earlier data. In the tests, the line the reload's record named was that of the statement just before the failing one.
+- **DISTINCT after a join and after DROP FIELD.** A join into a table made with LOAD DISTINCT leaves it removing duplicates from later plain loads. A DROP FIELD that removes a field from that table ends this, while a DROP FIELD of another table's field does not.
+- **Synthetic keys built on other keys.** In a model where one table shares two fields with each of two other tables, the engine built three synthetic keys, one of them on the other two, gave no loop message, and sums by a field of the third table came out right. The skill's way of counting loops cannot draw such a key, so read from the reload's `$Syn` lines which keys the engine built.
+- **IntervalMatch with a key field.** A join of its result into either table left a synthetic key, and a repeated interval repeated rows in either join, so a sum over the values came out double after a join into the table of values. In a test of the key form, an interval whose start or end was NULL was left out, and one whose start or end was text, such as the text NullAsValue stores, acted as an open end on that side, where Qlik's page says such an interval is disregarded.
+- **Section access and the reload's access check.** The check that fails a reload when the new security table leaves the reloading account without access also failed reloads in an open engine session, saved or not, and in a reload task started on a schedule.
+- **ReloadTime() in the script.** It gives the finish of the last reload that succeeded and saved the app, so a failed reload leaves it where it was. In the first reload of a new app it gave the time the app was created, not NULL, so a script that tests it for NULL never finds its first reload.
+
+**Shorter**
+
+- Notes that only described how a test was run are gone, and four passages that appeared twice in the reference files now appear once.
+
+Each change was checked against Qlik's documentation or tested in Qlik Cloud. The test results in the README are from version 1.0.0.
+
 ## 1.2.0, 2026-12-16
 
 The load scripts and data models skill covers five topics it was missing, corrects statements that could lead to a wrong script, and now says the same thing wherever two of its passages disagreed. The other four skills are as in 1.0.1, apart from one correction in two of them.

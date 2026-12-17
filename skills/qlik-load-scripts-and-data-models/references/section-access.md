@@ -28,7 +28,7 @@ So a security table that looks right when you open the app as an ADMIN can still
 
 ## 3. The reload's own check, and who it covers
 
-In Qlik Cloud, a reload checked whether the account that ran it would have access to the app afterwards. Every test reload was started through Qlik's reloads service, by the account that owns the apps, in one shared space. In each test where the new security table left that account without access, the reload ran every statement and then failed:
+In Qlik Cloud, a reload checked whether the account that ran it would have access to the app afterwards. Every test reload was started by the account that owns the apps, in one shared space, and through Qlik's reloads service except where this section says otherwise. In each test where the new security table left that account without access, the reload ran every statement and then failed:
 
 ```
 Execution Failed
@@ -38,7 +38,7 @@ Execution finished.
 
 The reload's summary said "Data has not been loaded. Please correct the error and try loading again.", and the app kept the data and the security table of its last successful reload, so the account could still open it. That happened in four tests: when the table listed only made-up addresses, when the account's only row was a USER row whose value matched nothing in the data because the data side had no Upper(), when the account's only row named a made-up group in GROUP, and when the table came from a QVD file read with a plain LOAD (section 5). Reloads started while the account was a USER rather than an ADMIN succeeded whenever the new security table still gave it access, as a USER or as an ADMIN, so the account's role before the reload did not matter.
 
-So under those conditions the account that reloaded could not shut itself out by a reload, and when a reload fails with that message, look at the security table first. Whether the check follows the account that starts a reload or the app's owner was not shown, since they were the same account, and a reload from the data load editor, a scheduled reload and a managed space were not run. It is inferred that the check covers only the account that runs the reload, since its message speaks of access after the reload and the tests could open the app only as that account. A reload that succeeds can therefore still leave any other person unable to open the app, as section 1's rules say, with no error. Whether a scheduled reload checks its task's owner in the same way was not run. Qlik's page recommends a USER.EMAIL row for each person who edits and reloads the app, and its example gives that row ADMIN.
+So under those conditions the account that reloaded could not shut itself out by a reload, and when a reload fails with that message, look at the security table first. Whether the check follows the account that starts a reload or the app's owner was not shown, since they were the same account. The same check failed the reload, and the app kept its last data and security table, when the reload ran in an open engine session, saved or not, and when a reload task started it on a schedule, a task the same account owned. The data load editor's own reload and a managed space were not run. It is inferred that the check covers only the account that runs the reload, since its message speaks of access after the reload and the tests could open the app only as that account. A reload that succeeds can therefore still leave any other person unable to open the app, as section 1's rules say, with no error. Qlik's page recommends a USER.EMAIL row for each person who edits and reloads the app, and its example gives that row ADMIN.
 
 ## 4. Groups and identity in Qlik Cloud
 
@@ -96,7 +96,7 @@ An app with section access uses an index user to decide what Qlik Answers can dr
 
 ## Limits
 
-The tests opened the apps only as the account that ran them. So three things rest on Qlik's page and not on a test: what another user sees, that a reload that succeeds can still shut a USER out, and every rule of section 1 that names another user. These were not run: a personal space, a scheduled reload, a reload from the data load editor, a reloader who is not the app's owner, a QVD security table whose row names the account's own address, a Binary across spaces, a managed space and publishing, custom groups and QlikCloudGroupMode 1 and 2, USERID, several reduction fields, OMIT on a key, a security table from a database, and Qlik Answers' index user.
+The tests opened the apps only as the account that ran them. So three things rest on Qlik's page and not on a test: what another user sees, that a reload that succeeds can still shut a USER out, and every rule of section 1 that names another user. These were not run: a personal space, a reload from the data load editor, a reloader who is not the app's owner, a QVD security table whose row names the account's own address, a Binary across spaces, a managed space and publishing, custom groups and QlikCloudGroupMode 1 and 2, USERID, several reduction fields, OMIT on a key, a security table from a database, and Qlik Answers' index user.
 
 ## Sources
 
