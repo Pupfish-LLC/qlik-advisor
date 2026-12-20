@@ -14,30 +14,30 @@ Free and open source · Apache 2.0 · No Qlik connection required
 
 ## Measured improvements in AI accuracy
 
-Qlik Advisor was evaluated on 21 difficult Qlik problems drawn from recent Qlik Community questions. None was used to develop the plugin, and each expected answer was verified in Qlik Cloud.
+Qlik Advisor was evaluated on difficult Qlik problems drawn from Qlik Community questions, Qlik's help pages and behavior found by testing in Qlik Cloud. Test problems were selected based on whether Opus without the plugin failed them in trial runs, which is why the scores without the plugin are low. No problem or its answer was shown to any agent writing the plugin, so as to avoid tuning the plugin to the test. Each expected answer was checked against Qlik's documentation or a test in Qlik Cloud.
 
 ### Difficult Qlik problems
 
-| Claude model | Without Qlik Advisor | With Qlik Advisor | Improvement |
-| :--- | ---: | ---: | ---: |
-| Haiku | 13% | **49%** | +36 pp |
-| Sonnet | 25% | **65%** | +40 pp |
-| Opus | 10% | **68%** | +58 pp |
-| Fable | 67% | **86%** | +19 pp |
+| Claude model | Version tested | Problems | Without Qlik Advisor | With Qlik Advisor | Improvement |
+| :--- | :--- | ---: | ---: | ---: | ---: |
+| Haiku | 1.3.0 | 45 | 21% | 46% | **+24 pp** |
+| Sonnet | 1.3.0 | 45 | 21% | 76% | **+54 pp** |
+| Opus | 1.3.0 | 45 | 4% | 70% | **+67 pp** |
+| Fable | 1.0.0 | 21 | 67% | 86% | **+19 pp** |
 
 ### Everyday Qlik questions
 
-A separate benchmark of 134 everyday Qlik questions showed smaller gains.
+A separate benchmark of 134 everyday Qlik questions, run on version 1.0.0, showed smaller gains.
 
 | Claude model | Without Qlik Advisor | With Qlik Advisor | Improvement |
 | :--- | ---: | ---: | ---: |
-| Haiku | 56% | 65% | +9 pp |
-| Sonnet | 77% | 86% | +9 pp |
-| Opus | 91% | 90% | −1 pp |
+| Haiku | 56% | 65% | **+9 pp** |
+| Sonnet | 77% | 86% | **+9 pp** |
+| Opus | 91% | 90% | **−1 pp** |
 
 The results suggest that Qlik Advisor is most valuable when problems involve subtle engine behavior, complex calculations or difficult technical decisions, rather than questions a capable model already answers well.
 
-**Methodology:** Each of the 21 difficult problems was run three times per model, with and without the plugin. Claude Opus graded responses against a written answer key. Tests ran in Claude Code at its default effort between November 24 and December 3, 2026. Results are specific to the evaluated models, questions and grading method. Comparable ChatGPT benchmark results are not yet presented. Improvements are expressed in percentage points (pp).
+**Methodology:** Each difficult problem was run three times per model, with and without the plugin. Claude Opus graded responses against a written answer key. Tests ran in Claude Code at its default effort, on version 1.0.0 between November 24 and December 3, 2026, and on version 1.3.0 on December 19 and 20, 2026. Results are specific to the evaluated models, questions and grading method. Comparable ChatGPT benchmark results are not yet presented. Improvements are expressed in percentage points (pp).
 
 ## Capabilities
 
