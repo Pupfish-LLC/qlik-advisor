@@ -4,7 +4,7 @@
 
 Qlik Advisor is a free, open-source AI plugin for Qlik Sense and Qlik Cloud. It brings specialized technical knowledge directly into your AI assistant, helping developers, architects, administrators and analysts design, build, troubleshoot, optimize and maintain Qlik solutions, from a single chart expression to an enterprise analytics platform.
 
-Developed by [Pupfish Analytics](https://pupfish.io), Qlik Advisor combines extensive Qlik engine testing, official product documentation and professional consulting experience to improve the accuracy and reliability of AI-assisted Qlik engineering.
+Developed by [Pupfish](https://pupfish.io), Qlik Advisor combines extensive Qlik engine testing, official product documentation and professional consulting experience to improve the accuracy and reliability of AI-assisted Qlik engineering.
 
 [Install for ChatGPT](#chatgpt) · [Install for Claude](#claude) · [Product website](https://pupfish.io/qlik-advisor)
 
@@ -123,7 +123,7 @@ Qlik Advisor improves technical guidance but cannot guarantee correctness. Tests
 
 ## About Pupfish
 
-[Pupfish Analytics](https://pupfish.io) is an independent consulting practice specializing in enterprise Qlik architecture, development and analytics engineering.
+[Pupfish](https://pupfish.io) is an independent consulting practice specializing in enterprise Qlik architecture, development and analytics engineering.
 
 Qlik Advisor grew out of our own consulting work and research into Qlik engine behavior and the practical use of AI in analytics engineering. We share it freely to advance the Qlik community and improve the standard of AI-assisted development.
 
@@ -139,6 +139,8 @@ If Qlik Advisor is useful to you, consider starring the repository, sharing it w
 
 ## License
 
-Qlik Advisor by Pupfish is released under Apache-2.0 so any Qlik developer or team can use and adapt it freely, as long as the credit to Pupfish Analytics travels with every copy. See [LICENSE](LICENSE) and [NOTICE](NOTICE) for the full terms and attribution requirements.
+Copyright 2026 Pupfish, LLC.
+
+Qlik Advisor by Pupfish is released under Apache-2.0 so any Qlik developer or team can use and adapt it freely, as long as the credit to Pupfish, LLC travels with every copy. See [LICENSE](LICENSE) and [NOTICE](NOTICE) for the full terms and attribution requirements.
 
 Qlik Advisor by Pupfish is an independent product and is not affiliated with, sponsored by or endorsed by QlikTech International AB, OpenAI or Anthropic. Qlik, Qlik Sense, Qlik Cloud and Qlik Answers are trademarks of QlikTech International AB.
