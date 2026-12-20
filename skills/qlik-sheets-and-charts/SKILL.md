@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Works with no tools beyond the conversation. Uses the Qlik MCP server, qlik-cli, file access and web search when they are available, and says what it could not check without them.
 metadata:
   author: "Pupfish Analytics"
-  version: "1.2.1"
+  version: "1.3.0"
   source: "https://github.com/Pupfish-LLC/qlik-advisor"
   last-verified: "2026-12-03"
 ---
@@ -18,7 +18,7 @@ Use what follows when building, changing, reviewing or explaining Qlik Sense she
 
 ## Check current sources
 
-Doubt alone does not trigger a lookup. These moments do: before calling a chart, bundle object or extension current, legacy or deprecated, before theme, extension or newer object advice, and when one of them stopped working. In every case also: before saying Qlik has no feature, function or setting for something, when the request rests on a claim in these areas, and when about to write "as far as I know" or "this may have changed".
+Doubt alone does not trigger a lookup. These moments do: before saying that a chart, a bundle object or an extension is current, legacy or deprecated, before giving advice on a theme, an extension or a newer object, and when a chart, an object, an extension or a theme has stopped working. On any subject, these moments also trigger a lookup: before saying that Qlik has no feature, function or setting for something, and when you are about to write "as far as I know" or "this may have changed". When the user's request depends on something the user says about a chart, a bundle object, an extension, a theme or a newer object, that also triggers a lookup, to check what the user said before acting on it. Before offering a workaround for something an object's own settings may now do, also search What's new in Qlik Cloud. Section 8 of references/front-end-changes.md says how to fetch it.
 - Where a moment names a reference section, read it first, also with a lookup tool: it holds the finding with its Qlik page and month, or only the page to open. With a lookup, then open that page to confirm or update it.
 - Search with the site named (help.qlik.com, or qlik.dev for APIs, qlik-cli, themes and extensions), open the page itself rather than a search snippet, read the section to its end and give every condition it lists.
 - A help page outranks a forum or blog post. A help page that now opens the help site's start page has been removed, so snippets of it are stale.
@@ -40,6 +40,7 @@ Four layers decide it, and one function reads the viewer. Name the layer a reque
 
 - Above(), Below(), Top(), Bottom() and RowNo() in a chart's expressions turn off sorting by measure values, unless inside an Aggr() whose own sort sets the order. Set the order on the dimension (Sort by expression), checked on screen.
 - **A month list in alphabetical order:** Month() returns a dual, a month name over a number from 1 to 12, while Date(d, 'MMM') changes only how a date shows and keeps the whole date's number. So the field lost its number (loaded as text: fix the load) or the object sorts alphabetically.
+- In a bar chart, stacked or grouped, whose second dimension is a plain field and comes before the measure in the chart's sort order, a sort on that dimension is worked out once for the whole chart when the engine returns the chart's rows in its straight mode (qMode "S"). In those rows, the second dimension's values then come in the same order for every stack or group. In a grouped bar chart this holds also when the first dimension is sorted by an expression to order the bars. When a grouped bar chart's second dimension is sorted by an expression, the sheet draws its bars in the order of those rows. The chart then shows the bars in the same order in every group, even where a later bar is larger than the first. Section 9 of references/final-mile.md says what a stacked bar chart's rows hold when the engine returns them in its stacked mode (qMode "K"). For a stacked bar chart, a first dimension sorted by an expression was not seen. When the Qlik MCP server makes a bar chart with one dimension and no sort, and then adds a second dimension to that chart, the sort order stored in the chart's properties has the measure first. So read that stored order before relying on a sort on the second dimension. To give each bar its own order, such as largest segment first, one way is to use a second dimension that ranks each segment inside its bar. Section 9 of references/final-mile.md gives the expression for that dimension.
 
 ## Master items and measure names
 
@@ -92,9 +93,9 @@ Before running points 1 to 4, read `references/final-mile.md` section 12, which 
 
 - Read references/front-end-changes.md section 1 before relying on or answering what a bookmark keeps of a variable.
 - Read references/front-end-changes.md section 2 before building with a Dashboard bundle or Visualization bundle object or choosing a slider, or calling a chart or control current, legacy, deprecated or due for removal.
-- Read references/front-end-changes.md section 4 before setting or answering about straight table totals or subtotals, or saying a table has no option for something.
-- Read references/front-end-changes.md section 3 before writing or changing a theme or setting a color, border, corner radius, shadow or font on an object, 5 before adding or replacing an extension, 6 before planning what Qlik Answers sees of a sheet, 7 before promising a download, and 9 before building navigation or changing the sheet header or sheet groups.
-- Read references/final-mile.md section 4 before showing a wrong or odd value, 6 before choosing a chart, 5 before writing a subtitle, label, help text or a sentence that changes with the selection, 7 before choosing colors, 9 before stating or relying on a chart's default sort, 10 before naming measures, reading a variable in a condition or writing descriptions, and 11 before creating or changing any object by any route (the Qlik MCP server, qlik-cli, the Engine API, the editor) or changing an app others built.
+- Read references/front-end-changes.md section 4, which covers only straight table totals, subtotals and conditions, before setting or answering about them or saying a table has no option for something.
+- Read references/front-end-changes.md section 3, on themes, before writing or changing one or setting a color, border, corner radius, shadow or font on an object, 5 before adding or replacing an extension, 6 before planning what Qlik Answers sees of a sheet, 7 before promising a download, and 9 before building navigation or changing the sheet header or sheet groups.
+- Read references/final-mile.md section 4 before showing, hiding or capping a wrong or odd value in the data, 6 before choosing a chart, 5 before writing a subtitle, label, help text or a sentence that changes with the selection, 7 before choosing colors, 9 before stating, setting or relying on a chart's sort, 10 before naming measures, reading a variable in a condition or writing descriptions, and 11 before creating or changing any object by any route (the Qlik MCP server, qlik-cli, the Engine API, the editor) or changing an app others built.
 - When the work moves to a new area (a theme, navigation, colors, a new object type), come back to these lines before its first step.
 
 ## Builds in a tenant, migrations, reviews of several files
