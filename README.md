@@ -10,7 +10,7 @@ Developed by [Pupfish](https://pupfish.io), Qlik Advisor combines extensive Qlik
 
 Free and open source · Apache 2.0 · No Qlik connection required
 
-> **Coming from the Qlik Advisor GPT?** OpenAI retires custom GPTs on December 11, 2026. Qlik Advisor continues as a plugin for ChatGPT and Claude, rebuilt from the ground up. See the [installation instructions](#installation) and OpenAI's [migration FAQ](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq) for account-specific details.
+> **Coming from the Qlik Advisor GPT?** OpenAI retired custom GPTs on December 11, 2026. Qlik Advisor continues as a plugin for ChatGPT and Claude, rebuilt from the ground up and now listed in ChatGPT's plugin directory. See the [installation instructions](#installation) and OpenAI's [migration FAQ](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq) for account-specific details.
 
 ## Measured improvements in AI accuracy
 
@@ -78,14 +78,18 @@ No special commands or prompt templates are required. Ask in plain language, pas
 
 ### ChatGPT
 
-1. [Download the latest ChatGPT plugin ZIP](https://github.com/Pupfish-LLC/qlik-advisor/releases/latest/download/qlik-advisor-chatgpt.zip). Keep the file zipped.
-2. Open ChatGPT on the web and navigate to **Plugins**, then **Personal**.
-3. Select **Add** and upload the ZIP file.
-4. Once installed, use it for any Qlik work. You can also explicitly select Qlik Advisor in the conversation where supported.
+Qlik Advisor is listed in ChatGPT's plugin directory, reviewed and approved by OpenAI.
 
-Personal plugin uploads depend on your account permissions and workspace settings. If the upload option is unavailable, consult your workspace administrator or OpenAI's [Plugins in ChatGPT documentation](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt).
+1. In ChatGPT, select **Plugins** in the sidebar, or go to [chatgpt.com/plugins](https://chatgpt.com/plugins).
+2. Search for **Qlik Advisor by Pupfish** and select it.
+3. Select **Connect**.
+4. Ask any Qlik question. ChatGPT uses Qlik Advisor when it's relevant, and you can also mention it with **@** to use it for a specific request.
 
-**Updating:** Download the latest ZIP, open the installed plugin's details and select **Upload new version**, where available. Manually uploaded plugins do not automatically receive new Pupfish releases.
+In Enterprise and Edu workspaces, new plugins are turned off by default. If Qlik Advisor doesn't appear or shows **Disabled by admin**, ask your workspace administrator to make it available. OpenAI's [Plugins in ChatGPT](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt) covers plan and workspace details.
+
+**Uploaded the ZIP earlier?** A manually uploaded copy doesn't receive new releases. Remove it from your installed plugins and connect the directory version, which is the one Pupfish keeps current.
+
+**Manual install:** each [GitHub release](https://github.com/Pupfish-LLC/qlik-advisor/releases/latest) still includes the ChatGPT plugin ZIP for workspace administrators and anyone who prefers to upload a copy under **Plugins**, then **Personal**, then **Add**. A manual copy has to be replaced by hand with each release.
 
 ### Claude
 
