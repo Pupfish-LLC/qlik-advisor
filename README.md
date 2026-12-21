@@ -80,8 +80,8 @@ No special commands or prompt templates are required. Ask in plain language, pas
 
 Qlik Advisor is listed in ChatGPT's plugin directory, reviewed and approved by OpenAI.
 
-1. In ChatGPT, select **Plugins** in the sidebar, or go to [chatgpt.com/plugins](https://chatgpt.com/plugins).
-2. Search for **Qlik Advisor by Pupfish** and select it.
+1. In ChatGPT, select **Plugins** in the sidebar, or go straight to [Qlik Advisor's listing](https://chatgpt.com/plugins/plugins_6b15fc4d6e8c819182e98eccc629139c).
+2. If you came through the sidebar, search for **Qlik Advisor by Pupfish** and select it.
 3. Select **Connect**.
 4. Ask any Qlik question. ChatGPT uses Qlik Advisor when it's relevant, and you can also mention it with **@** to use it for a specific request.
 
