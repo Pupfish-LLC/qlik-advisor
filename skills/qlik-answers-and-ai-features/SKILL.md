@@ -4,7 +4,7 @@ description: "Use for preparing Qlik apps for Qlik Answers and other Qlik Cloud 
 license: Apache-2.0
 compatibility: Works with no tools beyond the conversation. Uses the Qlik MCP server, qlik-cli, file access and web search when they are available, and says what it could not check without them.
 metadata:
-  author: "Pupfish Analytics"
+  author: "Pupfish, LLC"
   version: "1.3.0"
   source: "https://github.com/Pupfish-LLC/qlik-advisor"
   last-verified: "2026-12-03"
