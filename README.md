@@ -95,11 +95,10 @@ In Enterprise and Edu workspaces, new plugins are turned off by default. If Qlik
 
 #### Claude desktop app
 
-1. Select **+** next to **Personal plugins** in the sidebar.
-2. Select **Create plugin**, then **Add marketplace**.
+1. Open **Plugins**, select **Add**, then **Add marketplace**.
+2. Choose **Add from a repository**.
 3. Enter `Pupfish-LLC/claude-plugins` and select **Sync**.
-4. Select **+** again and choose **Browse plugins**.
-5. Find **Qlik Advisor by Pupfish** and install it.
+4. Find **Qlik Advisor by Pupfish** in your plugins and install it.
 
 #### Claude Code
 
