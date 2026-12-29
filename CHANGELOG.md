@@ -4,6 +4,17 @@ Every release of Qlik Advisor by Pupfish is listed here, newest first, in plain 
 
 Version numbers: the first number changes when the plugin changes how it works in a way you would notice, the second when a skill gains or loses something, and the third for corrections.
 
+## 1.3.1, 2026-12-29
+
+Four corrections to load script and set analysis advice.
+
+**Fixed**
+
+- JOIN and CONCATENATE with no table name: they use the table created or joined into last, not always the one created last.
+- Section access: a reduction field whose name differs from the data's, even only in letter case, limits nobody and gives no error.
+- DISTINCT on the lower LOAD of a preceding load is also ignored when that LOAD reads a file.
+- Text compared with a number, in a script or an expression search: a word passes `>` and `>=`, and an empty text passes `<` and `<=`.
+
 ## 1.3.0, 2026-12-19
 
 Better answers on chart expressions and on how charts sort and draw, plus three corrections.

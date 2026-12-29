@@ -32,7 +32,7 @@ What each prefix and clause does in a stack of two LOADs, with the lower LOAD re
 | CrossTable | Ignored, so the top LOAD gets the wide columns. A top `LOAD *` keeps them, and a top LOAD that names a field the CrossTable would make fails with `Field '...' not found` | Unpivots the rows passed up, after the lower LOAD's own expressions |
 | IntervalMatch, Generic or Hierarchy | Ignored, with no error | Works on the rows passed up |
 | Mapping | Makes a mapping table under the label above the top LOAD, filled with the top LOAD's rows, and also a regular table of that name with the same rows. Do not rely on this | Makes the mapping table, and no regular table |
-| DISTINCT | Ignored, so identical rows stay | Removes identical rows |
+| DISTINCT | Ignored even if it reads a file | Removes identical rows |
 | First n | Ignored | Works on the rows passed up |
 | WHERE, WHILE or GROUP BY | Works on the lower LOAD's own rows, before the top LOAD reads them | Works on the rows passed up |
 | ORDER BY | Works on a RESIDENT lower LOAD, and the top LOAD reads the rows in that order | Fails the reload with `Unexpected token: 'ORDER'` |
